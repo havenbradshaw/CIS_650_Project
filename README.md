@@ -1,6 +1,6 @@
-## CIS_650_Project
+# CIS_650_Project
 
-# Your user stories are:
+## Your user stories are:
 1) As a salesperson, I want to successfully make a customer sale and record all their
 information so that their orders are recorded correctly.
 Tasks: (i) identify salesperson, (ii) identify customer name, address, phone, (iii) record
@@ -13,6 +13,6 @@ add order to order file, (v) share order file with warehouse and salespeople
 salesperson quickly when an order is shipped so that communication is eƯicient and the
 billing is sent out accurately.
 
-# Tasks: 
+## Tasks: 
 (i) select shipped order, (ii) record ship date, (iii) update order status to “Closed,” (iv)
 send “closed” message to salesperson
