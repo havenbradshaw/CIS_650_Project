@@ -1,6 +1,6 @@
 # pages/close_order.py
 import streamlit as st
-from database import get_all_orders, get_order_items, send_closed_message
+from Order_System.Database.database import get_all_orders, get_order_items, send_closed_message
 
 st.subheader("Send Closed Message")
 orders_dataframe = get_all_orders()

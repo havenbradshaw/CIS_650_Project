@@ -1,7 +1,7 @@
 # main_streamlit.py - run with:  streamlit run main_streamlit.py
 import streamlit as st
 
-from database import initialize_database
+from Order_System.Database.database import initialize_database
 
 st.set_page_config(page_title="Order System")
 initialize_database()

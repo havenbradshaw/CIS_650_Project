@@ -1,6 +1,6 @@
 # pages/confirm_and_send.py
 import streamlit as st
-from database import get_all_orders, get_order_items, confirm_order, send_to_clerk
+from Order_System.Database.database import get_all_orders, get_order_items, confirm_order, send_to_clerk
 
 st.subheader("Confirm and Send Order")
 orders_dataframe = get_all_orders()

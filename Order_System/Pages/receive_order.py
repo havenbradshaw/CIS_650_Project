@@ -1,6 +1,6 @@
 # pages/receive_order.py
 import streamlit as st
-from database import get_all_orders, get_order_items, receive_order
+from Order_System.Database.database import get_all_orders, get_order_items, receive_order
 
 st.subheader("Receive Order")
 orders_dataframe = get_all_orders()

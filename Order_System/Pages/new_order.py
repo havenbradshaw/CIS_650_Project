@@ -1,6 +1,6 @@
 # pages/new_order.py 
 import streamlit as st
-from database import get_all_salespeople, add_order
+from Order_System.Database.database import get_all_salespeople, add_order
 
 st.subheader("New Order")
 salespeople_dataframe = get_all_salespeople()

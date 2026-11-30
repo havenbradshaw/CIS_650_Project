@@ -1,6 +1,6 @@
 # pages/add_items.py
 import streamlit as st
-from database import get_all_orders, get_order_items, get_all_products, add_order_item
+from Order_System.Database.database import get_all_orders, get_order_items, get_all_products, add_order_item
 
 st.subheader("Add Items")
 orders_dataframe = get_all_orders()
