@@ -4,7 +4,10 @@ import sqlite3
 
 import pandas as pd
 
-DB_FILE = "order_system.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_FILE = os.path.join(BASE_DIR, "order_system.db")
+SCHEMA_FILE = os.path.join(BASE_DIR, "schema.sql")
+SEED_FILE = os.path.join(BASE_DIR, "seed_data.sql")
 
 
 def get_connection():
@@ -15,11 +18,11 @@ def get_connection():
 
 def initialize_database():
     connection = get_connection()
-    with open("schema.sql") as schema_file:
+    with open(SCHEMA_FILE) as schema_file:
         connection.executescript(schema_file.read())
     count = connection.execute("SELECT COUNT(*) FROM salesperson").fetchone()[0]
-    if count == 0 and os.path.exists("seed_data.sql"):
-        with open("seed_data.sql") as seed_file:
+    if count == 0 and os.path.exists(SEED_FILE):
+        with open(SEED_FILE) as seed_file:
             connection.executescript(seed_file.read())
     connection.commit()
     connection.close()
