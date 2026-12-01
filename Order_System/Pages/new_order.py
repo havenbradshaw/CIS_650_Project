@@ -4,6 +4,9 @@ from Order_System.Database.database import get_all_salespeople, add_order
 
 st.subheader("New Order")
 salespeople_dataframe = get_all_salespeople()
+if salespeople_dataframe.empty:
+    st.warning("No salespeople in the database yet.")
+    st.stop()
 
 with st.form("new_order_form"):
     selected_salesperson = st.selectbox("Salesperson", salespeople_dataframe["name"])
