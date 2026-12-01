@@ -1,4 +1,7 @@
-# main_streamlit.py - run with:  streamlit run main_streamlit.py
+# main_streamlit.py - run with:  
+# cd C:\CIS 650\CIS_650_Project\CIS_650_Project
+# python -m streamlit run Order_System\main_streamlit.py
+
 import streamlit as st
 
 from Order_System.Database.database import initialize_database
