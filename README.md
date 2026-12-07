@@ -13,9 +13,6 @@ pip install -r requirements.txt
 python -m streamlit run Order_System/main_streamlit.py
 ```
 
-The app opens in your browser at http://localhost:8501. The first start creates
-`Order_System/Database/order_system.db` with demo salespeople and products.
-
 ## How to use it
 
 | Role | Pages (left menu) |
@@ -30,17 +27,26 @@ Order statuses: `DRAFT → CONFIRMED → SENT → RECEIVED → FILED → CLOSED`
 
 ## Project structure
 
+The code is split into layers. Each layer only calls the one below it:
+screens → `services.py` → `repository.py` → `db.py`.
+
 ```
 CIS_650_Project/
 ├── requirements.txt
 └── Order_System/
-    ├── main_streamlit.py      # entry point: database setup and page navigation
-    ├── ui_helpers.py          # shared UI: success/error messages, confirm dialogs, tables
-    ├── app_pages/             # one page per user-story task
-    └── Database/
-        ├── database.py        # all database access and order status rules
-        ├── schema.sql         # table definitions
-        └── seed_data.sql      # demo salespeople and products
+    ├── main_streamlit.py   # Streamlit entry point: database setup and page navigation
+    ├── app_pages/          # one Streamlit screen per user-story task
+    ├── ui_helpers.py       # shared screen pieces: messages, confirm dialogs, tables
+    ├── services.py         # business rules (order status steps, validation)
+    ├── repository.py       # all SQL queries
+    ├── db.py               # database connection and table setup
+    ├── config.py           # settings: file paths, statuses, phone rules
+    ├── security.py         # placeholder
+    ├── main_api.py         # placeholder for a future API front end
+    ├── main_gui.py         # placeholder for a future desktop front end
+    ├── schema.sql          # table definitions
+    ├── seed_data.sql       # demo salespeople and products
+    └── order_system.db     # SQLite database (created on first run)
 ```
 
 ## User stories

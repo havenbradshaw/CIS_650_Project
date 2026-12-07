@@ -1,10 +1,8 @@
-"""ui_helpers.py - UI pieces shared by the pages: success/error messages,
-confirmation dialogs, page links, and tables with readable column names."""
 import sqlite3
 
 import streamlit as st
 
-from Order_System.Database.database import OrderSystemError
+from Order_System.services import OrderSystemError
 
 FLASH_KEY = "flash_message"
 

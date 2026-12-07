@@ -1,14 +1,11 @@
 # app_pages/add_items.py
 import streamlit as st
-from Order_System.Database.database import (
-    get_all_orders, get_order_items, get_all_products,
-    add_order_item, update_order_item, remove_order_item, cancel_order)
+from Order_System import services
 from Order_System.ui_helpers import (
     run_action, confirm_action, select_row, show_items, next_step_link)
 
 st.subheader("Add Items")
-orders_dataframe = get_all_orders()
-draft_orders = orders_dataframe[orders_dataframe["status"] == "DRAFT"].reset_index(drop=True)
+draft_orders = services.list_orders(["DRAFT"])
 
 if draft_orders.empty:
     st.info("No draft orders.")
@@ -22,18 +19,18 @@ if order_row is None:
 order_id = int(order_row["order_id"])
 customer_name = order_row["customer_name"]
 st.write(f"**Order {order_id}** for {customer_name}")
-items_dataframe = get_order_items(order_id)
+items_dataframe = services.list_order_items(order_id)
 show_items(items_dataframe)
 
 # Add a product
-products_dataframe = get_all_products()
+products_dataframe = services.list_products()
 product_names = dict(zip(products_dataframe["product_id"].astype(int), products_dataframe["name"]))
 with st.form("add_item_form", clear_on_submit=True):
     product_id = st.selectbox("Product", list(product_names), format_func=product_names.get)
     quantity = st.number_input("Quantity", min_value=1, value=1, step=1)
     add_clicked = st.form_submit_button("Add Item", type="primary")
 if add_clicked:
-    run_action(lambda: add_order_item(order_id, int(product_id), int(quantity)),
+    run_action(lambda: services.add_item(order_id, int(product_id), int(quantity)),
                f"Added {int(quantity)} x {product_names[product_id]} to order {order_id}.")
 
 # Change or remove a product already on the order
@@ -48,18 +45,17 @@ if not items_dataframe.empty:
         update_clicked = update_column.form_submit_button("Update quantity")
         remove_clicked = remove_column.form_submit_button("Remove item")
     if update_clicked:
-        run_action(lambda: update_order_item(order_id, int(edit_product_id), int(new_quantity)),
+        run_action(lambda: services.change_item_quantity(order_id, int(edit_product_id),
+                                                         int(new_quantity)),
                    f"{item_names[edit_product_id]} quantity changed to {int(new_quantity)}.")
     if remove_clicked:
-        run_action(lambda: remove_order_item(order_id, int(edit_product_id)),
+        run_action(lambda: services.remove_item(order_id, int(edit_product_id)),
                    f"Removed {item_names[edit_product_id]} from order {order_id}.")
-
-if not items_dataframe.empty:
     next_step_link("app_pages/confirm_and_send.py", "Done adding items? Confirm and send")
 
 st.divider()
 if st.button("Cancel this order"):
     confirm_action(f"Cancel order {order_id} for {customer_name}? "
                    "The order and all of its items will be deleted.",
-                   lambda: cancel_order(order_id),
+                   lambda: services.cancel_order(order_id),
                    f"Order {order_id} was cancelled.")
