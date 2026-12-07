@@ -21,13 +21,16 @@ CREATE TABLE IF NOT EXISTS order_file (
     shared         INTEGER NOT NULL DEFAULT 0     -- 1 = shared with warehouse and salespeople
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS order_file_name_unique ON order_file(name);
+
 CREATE TABLE IF NOT EXISTS sales_order (
     order_id        INTEGER PRIMARY KEY AUTOINCREMENT,
     salesperson_id  INTEGER NOT NULL REFERENCES salesperson(salesperson_id),
     customer_id     INTEGER NOT NULL REFERENCES customer(customer_id),
     status          TEXT NOT NULL DEFAULT 'DRAFT'
         CHECK (status IN ('DRAFT', 'CONFIRMED', 'SENT', 'RECEIVED', 'FILED', 'CLOSED')),
-    order_file_id   INTEGER REFERENCES order_file(order_file_id)
+    order_file_id   INTEGER REFERENCES order_file(order_file_id),
+    ship_date       TEXT                              -- set by the warehouse when the order is closed
 );
 
 CREATE TABLE IF NOT EXISTS order_item (
