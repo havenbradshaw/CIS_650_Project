@@ -1,4 +1,4 @@
-# app_pages/home.py - start page: where every order is in the workflow
+# app_pages/home.py
 import streamlit as st
 from Order_System.Database.database import get_all_orders, get_status_counts
 from Order_System.ui_helpers import show_table

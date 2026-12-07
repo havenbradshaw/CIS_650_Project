@@ -1,4 +1,4 @@
-# app_pages/inbox.py - where salespeople see their 'closed' messages and the shared order files
+# app_pages/inbox.py
 import streamlit as st
 from Order_System.Database.database import (
     get_all_salespeople, get_closed_messages, get_shared_file_orders)

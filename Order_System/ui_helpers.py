@@ -8,7 +8,7 @@ from Order_System.Database.database import OrderSystemError
 
 FLASH_KEY = "flash_message"
 
-# Readable table headers for the database column names (None hides the column)
+# Readable table headers for the database column names
 COLUMN_LABELS = {
     "order_id": "Order ID",
     "status": "Status",
